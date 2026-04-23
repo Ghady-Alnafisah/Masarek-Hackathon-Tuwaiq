@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسارك — محاكاة مهنية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient"></div>
+    <div class="noise"></div>
+
+    <div id="s-landing" class="screen active">
+        <div class="pill"><div class="pill-dot"></div> محاكاة مهنية بالذكاء الاصطناعي</div>
+        <h1 class="hero-title">
+            <span class="hi">اكتشف</span> <span class="grad">مسارك المهني</span><br>
+            قبل أن تختاره
+        </h1>
+        <p class="hero-sub">جرّب الوظيفة كأنك تعيشها فعلاً — تعلّم من قصص زملائك، واجه مهام حقيقية، واحصل على خطة تطوير مخصصة لك</p>
+
+        <div class="jobs-label">اختر الوظيفة التي تريد تجربتها</div>
+        <div class="jobs-grid">
+            <div class="job-card" onclick="selectJob(this,'dev')">
+                <div class="jc-check">✓</div>
+                <div class="jc-icon">💻</div>
+                <div class="jc-title">مطوّر برمجيات</div>
+                <div class="jc-sub">Software Dev</div>
+            </div>
+            <div class="job-card" onclick="selectJob(this,'design')">
+                <div class="jc-check">✓</div>
+                <div class="jc-icon">🎨</div>
+                <div class="jc-title">مصمّم UX/UI</div>
+                <div class="jc-sub">UX/UI Designer</div>
+            </div>
+            <div class="job-card" onclick="selectJob(this,'data')">
+                <div class="jc-check">✓</div>
+                <div class="jc-icon">📊</div>
+                <div class="jc-title">محلل بيانات</div>
+                <div class="jc-sub">Data Analyst</div>
+            </div>
+            <div class="job-card" onclick="selectJob(this,'pm')">
+                <div class="jc-check">✓</div>
+                <div class="jc-icon">🚀</div>
+                <div class="jc-title">مدير منتج</div>
+                <div class="jc-sub">Product Manager</div>
+            </div>
+            <div class="job-card" onclick="selectJob(this,'cyber')">
+                <div class="jc-check">✓</div>
+                <div class="jc-icon">🔐</div>
+                <div class="jc-title">أمن سيبراني</div>
+                <div class="jc-sub">Cybersecurity</div>
+            </div>
+            <div class="job-card" onclick="selectJob(this,'ai')">
+                <div class="jc-check">✓</div>
+                <div class="jc-icon">🤖</div>
+                <div class="jc-title">مهندس ذكاء اصطناعي</div>
+                <div class="jc-sub">AI Engineer</div>
+            </div>
+        </div>
+        <button class="btn-start" id="btnStart" disabled onclick="goIntro()">ابدأ التجربة ←</button>
+    </div>
+
+    <div id="s-intro" class="screen">
+        <button class="back-btn" onclick="goScreen('s-landing')">→ العودة</button>
+        <div class="intro-hero">
+            <div class="intro-role-badge">
+                <div class="intro-role-icon" id="intro-icon">💻</div>
+                <div>
+                    <div class="intro-role-name" id="intro-name">مطوّر برمجيات</div>
+                    <div class="intro-role-en" id="intro-en">Software Developer</div>
+                </div>
+            </div>
+            <div class="intro-title" id="intro-title">ماذا يفعل هذا الشخص يومياً؟</div>
+            <div class="intro-desc" id="intro-desc"></div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-val" id="stat-salary"></div>
+                <div class="stat-label">متوسط الراتب / شهر</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="stat-demand"></div>
+                <div class="stat-label">الطلب في السوق</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="stat-growth"></div>
+                <div class="stat-label">نمو الوظيفة</div>
+            </div>
+        </div>
+
+        <div class="day-life">
+            <div class="section-head">☀️ يوم في حياة <span id="day-role-name" style="color:var(--accent)">المطوّر</span></div>
+            <div id="day-items"></div>
+        </div>
+
+        <div class="tools-row">
+            <div class="section-head">🛠️ أدواته اليومية</div>
+            <div class="tools-list" id="tools-list"></div>
+        </div>
+        <button class="btn-next-big" onclick="startSim()">جاهز؟ ابدأ المحاكاة ←</button>
+    </div>
+
+    <div id="s-story" class="screen">
+        <div class="story-header">
+            <div class="story-task-num" id="story-task-num">المهمة الأولى</div>
+            <div class="story-title" id="story-title">قصة زميلك</div>
+        </div>
+        <div class="colleague-card">
+            <div id="story-situation"></div>
+            <div id="story-steps-container"></div>
+            <div id="story-outcome"></div>
+        </div>
+        <div class="your-turn-card">
+            <div class="your-turn-title" id="your-turn-title"></div>
+            <div id="your-turn-desc"></div>
+        </div>
+        <button class="btn-next-big" onclick="goTask()">أنا مستعد — لنبدأ ←</button>
+    </div>
+
+    <div id="s-task" class="screen">
+        <div class="sim-topbar">
+            <div class="sim-role-name" id="sim-role-name">المحاكاة</div>
+            <div class="prog-fill" id="prog-fill"></div>
+        </div>
+        <div class="task-card">
+            <div class="task-heading" id="task-heading"></div>
+            <div class="task-body" id="task-body"></div>
+        </div>
+        <textarea id="answerTxt" placeholder="اكتب ردّك هنا..." oninput="updateChar()"></textarea>
+        <button class="btn-submit" id="btnSubmit" onclick="submitAnswer()">إرسال الإجابة ✓</button>
+    </div>
+
+    <div class="modal-overlay" id="explainModal">
+        <div class="modal-box">
+            <div class="modal-content" id="modalContent"></div>
+            <button class="modal-close" onclick="closeModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
