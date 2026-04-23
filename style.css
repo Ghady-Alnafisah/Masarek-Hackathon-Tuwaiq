@@ -1,0 +1,46 @@
+:root {
+  --bg: #07070f;
+  --surface: #0f0f1a;
+  --card: #13131f;
+  --card2: #1a1a2e;
+  --border: #252540;
+  --accent: #6c47ff;
+  --accent2: #00e5b0;
+  --accent3: #ff5e7e;
+  --yellow: #ffd166;
+  --text: #eeeef8;
+  --muted: #6b6b90;
+  --muted2: #9999bb;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ambient & Noise Backgrounds */
+.ambient {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 80% 0%, rgba(108,71,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 100%, rgba(0,229,176,0.06) 0%, transparent 60%);
+}
+
+.noise {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Screens Logic */
+.screen { display:none; position:relative; z-index:1; animation: fadeIn 0.4s ease; }
+.screen.active { display:block; }
+
+@keyframes fadeIn { from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)} }
+
+/* Buttons, Cards, and Responsiveness Styles below... */
+/* [انسخ بقية كود الـ CSS هنا] */
